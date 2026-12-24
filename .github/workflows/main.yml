@@ -51,6 +51,7 @@ jobs:
               options: --privileged
 
     name: ${{ matrix.name }}
+    timeout-minutes: 180
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container }}
 
@@ -125,6 +126,7 @@ jobs:
     - name: Archive client
       uses: actions/upload-artifact@v4
       with:
+        retention-days: 14
         name: ${{ matrix.name }}
         path: |
           build-${{ matrix.configurePreset }}/Release/${{ matrix.artifact }}
@@ -134,6 +136,7 @@ jobs:
     needs: build
 
     name: "ezQuake-macOS-universal"
+    timeout-minutes: 180
     runs-on: macos-latest
 
     steps:
@@ -172,6 +175,7 @@ jobs:
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v4
       with:
+        retention-days: 14
         name: ezQuake-macOS-universal
         path: ezQuake-macOS-universal.zip
         compression-level: 9
@@ -179,6 +183,7 @@ jobs:
   upload:
     if: github.repository == 'QW-group/ezquake-source' && ((github.event_name == 'push' && github.ref == 'refs/heads/master') || github.event_name == 'release')
     needs: [macos-universal]
+    timeout-minutes: 180
     runs-on: ubuntu-latest
     steps:
       - name: Download Artifacts
